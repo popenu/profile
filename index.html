@@ -56,9 +56,14 @@ body{
 
 /* section */
 .section-label{
-  font-size:11px;font-weight:500;color:var(--text-muted);
-  letter-spacing:2px;text-transform:uppercase;
-  margin-bottom:0.75rem;
+  font-size:15px;font-weight:500;color:var(--text);
+  margin-bottom:0.25rem;
+  display:flex;align-items:center;gap:6px;
+}
+.section-label svg{width:18px;height:18px;flex-shrink:0}
+.section-desc{
+  font-size:12px;color:var(--text-muted);
+  margin-bottom:0.75rem;line-height:1.6;
 }
 .link-list{display:flex;flex-direction:column;gap:6px}
 .link-item{
@@ -78,14 +83,37 @@ body{
 
 /* career */
 .career-item{
-  display:flex;justify-content:space-between;align-items:baseline;
-  padding:8px 0;
   border-bottom:0.5px solid var(--border);
-  font-size:13px;
 }
 .career-item:last-child{border-bottom:none}
-.career-role{color:var(--text)}
-.career-org{font-size:12px;color:var(--text-sub);margin-top:2px}
+.career-toggle{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;cursor:pointer;width:100%;
+  background:none;border:none;text-align:left;
+  font-family:inherit;
+}
+.career-toggle:hover{opacity:0.7}
+.career-org{font-size:14px;font-weight:500;color:var(--text)}
+.career-arrow{
+  font-size:12px;color:var(--text-muted);
+  transition:transform .2s;flex-shrink:0;margin-left:8px;
+}
+.career-item.open .career-arrow{transform:rotate(90deg)}
+.career-detail{
+  max-height:0;overflow:hidden;
+  transition:max-height .25s ease;
+}
+.career-item.open .career-detail{max-height:500px}
+.career-roles{padding:0 0 8px}
+.career-role-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:13px;padding:2px 0;
+}
+.career-desc{
+  font-size:12px;color:var(--text-sub);line-height:1.7;
+  padding:4px 0 12px;
+}
+.career-role{color:var(--text-sub)}
 .career-year{color:var(--text-muted);font-size:12px;white-space:nowrap;margin-left:1rem}
 
 /* footer */
@@ -97,15 +125,47 @@ body{
 
   <!-- プロフィール -->
   <div class="card">
-    <div class="avatar">YU</div>
-    <div class="name">浦邉 勇</div>
+    <div class="name" style="margin-top:0.5rem">浦邉 勇</div>
     <div class="name-en">urabe yu</div>
-    <div class="bio">AIエンジニア / 人事</div>
+    <div class="bio">AIエンジニア / 人事 / たまに料理人</div>
+  </div>
+
+  <!-- SNS: 個人 -->
+  <div class="card">
+    <div class="section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>Personal</div>
+    <div class="link-list">
+      <a class="link-item" href="https://www.linkedin.com/in/yu-urabe-67b571192" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/></svg>
+        LinkedIn
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="link-item" href="https://www.facebook.com/profile.php?id=100038015744716" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="link-item" href="https://www.tiktok.com/@popepopenu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 5.82A4.28 4.28 0 0 1 15 2h-3v14.5a2.5 2.5 0 1 1-2-2.45V9a7 7 0 1 0 5 6.71V9.33A7.72 7.72 0 0 0 19 11V8a4.28 4.28 0 0 1-2.4-2.18Z"/></svg>
+        TikTok
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="link-item" href="https://www.instagram.com/popen_u" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        Instagram
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="link-item" href="https://note.com/aru_uy5" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+        note
+        <span class="arrow">&rsaquo;</span>
+      </a>
+    </div>
   </div>
 
   <!-- SNS: 聖地巡礼 -->
   <div class="card">
-    <div class="section-label">聖地巡礼</div>
+    <div class="section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13"/><path d="M15 7v13"/></svg>聖地巡礼</div>
+    <p class="section-desc">アニメの聖地巡礼やコラボイベントに行った記録を残してます</p>
     <div class="link-list">
       <a class="link-item" href="https://www.instagram.com/otaku.___.club" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
@@ -120,30 +180,29 @@ body{
     </div>
   </div>
 
-  <!-- SNS: 個人 -->
+  <!-- 料理メディア -->
   <div class="card">
-    <div class="section-label">Personal</div>
+    <div class="section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11V7a7 7 0 0 1 14 0v4"/><path d="M4 15c0 3.3 2.7 6 8 6s8-2.7 8-6"/><line x1="4" y1="15" x2="4" y2="11"/><line x1="20" y1="15" x2="20" y2="11"/></svg>料理メディア</div>
+    <p class="section-desc">昔起業した会社で作っていた料理メディア</p>
     <div class="link-list">
-      <a class="link-item" href="https://www.tiktok.com/@popepopenu" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 5.82A4.28 4.28 0 0 1 15 2h-3v14.5a2.5 2.5 0 1 1-2-2.45V9a7 7 0 1 0 5 6.71V9.33A7.72 7.72 0 0 0 19 11V8a4.28 4.28 0 0 1-2.4-2.18Z"/></svg>
-        TikTok
-        <span class="arrow">&rsaquo;</span>
-      </a>
-      <a class="link-item" href="https://www.instagram.com/popen_u" target="_blank" rel="noopener">
+      <a class="link-item" href="https://www.instagram.com/gohan.jp" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
         Instagram
         <span class="arrow">&rsaquo;</span>
       </a>
-    </div>
-  </div>
-
-  <!-- 料理メディア -->
-  <div class="card">
-    <div class="section-label">料理メディア</div>
-    <div class="link-list">
-      <a class="link-item" href="https://www.instagram.com/gohan.jp" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-        gohan.jp
+      <a class="link-item" href="https://youtube.com/@gohanjp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+        YouTube
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="link-item" href="https://www.tiktok.com/@gohan_jp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 5.82A4.28 4.28 0 0 1 15 2h-3v14.5a2.5 2.5 0 1 1-2-2.45V9a7 7 0 1 0 5 6.71V9.33A7.72 7.72 0 0 0 19 11V8a4.28 4.28 0 0 1-2.4-2.18Z"/></svg>
+        TikTok
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="link-item" href="https://amzn.asia/d/0j3ejEVG" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Amazon（書籍）
         <span class="arrow">&rsaquo;</span>
       </a>
     </div>
@@ -151,7 +210,8 @@ body{
 
   <!-- ゲーム -->
   <div class="card">
-    <div class="section-label">Game</div>
+    <div class="section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/></svg>Game</div>
+    <p class="section-desc">自分の暇つぶし用に適当にたま〜に作ってる超軽いゲーム達</p>
     <div class="link-list">
       <a class="link-item" href="https://ludom.pages.dev" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/></svg>
@@ -163,20 +223,89 @@ body{
 
   <!-- 経歴 -->
   <div class="card">
-    <div class="section-label">Career</div>
+    <div class="section-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Career</div>
     <div class="career-item">
-      <div>
-        <div class="career-role">AIエンジニア</div>
-        <div class="career-org">コインチェック株式会社</div>
+      <button class="career-toggle" onclick="this.parentElement.classList.toggle('open')">
+        <span class="career-org">Google Japan</span>
+        <span class="career-arrow">&rsaquo;</span>
+      </button>
+      <div class="career-roles">
+        <div class="career-role-row">
+          <div class="career-role">データエンジニア（業務委託）</div>
+          <div class="career-year">2025.09 -</div>
+        </div>
       </div>
-      <div class="career-year">現職</div>
+      <div class="career-detail">
+        <p class="career-desc">Google Pixelの購買データ基盤の設計・構築を担当。</p>
+      </div>
     </div>
     <div class="career-item">
-      <div>
-        <div class="career-role">共同創業者</div>
-        <div class="career-org">株式会社タレビー — 採用×データ RPO</div>
+      <button class="career-toggle" onclick="this.parentElement.classList.toggle('open')">
+        <span class="career-org">株式会社タレビー</span>
+        <span class="career-arrow">&rsaquo;</span>
+      </button>
+      <div class="career-roles">
+        <div class="career-role-row">
+          <div class="career-role">共同創業者</div>
+          <div class="career-year">2025.04 -</div>
+        </div>
       </div>
-      <div class="career-year">現職</div>
+      <div class="career-detail">
+        <p class="career-desc">採用代行（RPO）事業の共同創業者。クライアント企業の採用支援に加え、採用オペレーションの自動化やAI活用の推進を手がける。</p>
+      </div>
+    </div>
+    <div class="career-item">
+      <button class="career-toggle" onclick="this.parentElement.classList.toggle('open')">
+        <span class="career-org">コインチェック株式会社</span>
+        <span class="career-arrow">&rsaquo;</span>
+      </button>
+      <div class="career-roles">
+        <div class="career-role-row">
+          <div class="career-role">AIエンジニア</div>
+          <div class="career-year">2023.10 -</div>
+        </div>
+        <div class="career-role-row">
+          <div class="career-role">人事</div>
+          <div class="career-year">2022.12 - 2023.09</div>
+        </div>
+      </div>
+      <div class="career-detail">
+        <p class="career-desc">CTO室にてエンジニア組織の人事関連業務を担当。開発体制のスクラム化、工数管理体制の構築、評価制度の再設計などを推進。その後、社内生産性向上プロジェクトを主導し、情報資産マネジメントや生成AI活用の推進に取り組む。</p>
+      </div>
+    </div>
+    <div class="career-item">
+      <button class="career-toggle" onclick="this.parentElement.classList.toggle('open')">
+        <span class="career-org">パイプドHD株式会社</span>
+        <span class="career-arrow">&rsaquo;</span>
+      </button>
+      <div class="career-roles">
+        <div class="career-role-row">
+          <div class="career-role">人事部長</div>
+          <div class="career-year">2018.04 - 2022.11</div>
+        </div>
+      </div>
+      <div class="career-detail">
+        <p class="career-desc">グループ会社12社の採用業務を経験。その後、人事部長代理として人事業務全般のプレイングマネジメントを担う。</p>
+      </div>
+    </div>
+    <div class="career-item">
+      <button class="career-toggle" onclick="this.parentElement.classList.toggle('open')">
+        <span class="career-org">株式会社トピカ</span>
+        <span class="career-arrow">&rsaquo;</span>
+      </button>
+      <div class="career-roles">
+        <div class="career-role-row">
+          <div class="career-role">共同創業者</div>
+          <div class="career-year">2016.05 - 2021.12</div>
+        </div>
+        <div class="career-role-row">
+          <div class="career-role">料理企画（業務委託）</div>
+          <div class="career-year">2021.12 - 2025.12</div>
+        </div>
+      </div>
+      <div class="career-detail">
+        <p class="career-desc">2015年4月に男飯料理メディア「GOHAN」を立ち上げ、翌年に共同創業として法人化。自社メディアの運営を主導し、2021年10月の会社売却までにSNS総フォロワー120万人規模に成長させた。</p>
+      </div>
     </div>
   </div>
 
