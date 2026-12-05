@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urabe Yu</title>
+<meta name="description" content="浦邉 勇 — AIエンジニア / 人事。個人プロフィールページ。">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fafaf8;
+  --card:#ffffff;
+  --border:#e8e8e4;
+  --text:#1a1a1a;
+  --text-sub:#6b6b6b;
+  --text-muted:#a0a0a0;
+  --fill:#f2f2f0;
+  --fill-hover:#eaeae6;
+  --accent:#1a1a1a;
+  --radius:10px;
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Kaku Gothic ProN',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  min-height:100dvh;
+  display:flex;
+  justify-content:center;
+  padding:3rem 1rem;
+}
+.container{
+  width:100%;
+  max-width:440px;
+}
+.card{
+  background:var(--card);
+  border:0.5px solid var(--border);
+  border-radius:12px;
+  padding:2rem 1.5rem;
+  margin-bottom:1rem;
+}
+
+/* header */
+.avatar{
+  width:72px;height:72px;
+  border-radius:50%;
+  background:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:500;color:#fff;
+  margin:0 auto 1rem;
+}
+.name{font-size:20px;font-weight:500;text-align:center;margin-bottom:2px}
+.name-en{font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:1rem}
+.bio{font-size:14px;color:var(--text-sub);text-align:center}
+
+/* section */
+.section-label{
+  font-size:11px;font-weight:500;color:var(--text-muted);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:0.75rem;
+}
+.link-list{display:flex;flex-direction:column;gap:6px}
+.link-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:var(--fill);
+  border-radius:var(--radius);
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+  font-weight:500;
+  transition:background .15s;
+}
+.link-item:hover{background:var(--fill-hover)}
+.link-item svg{width:20px;height:20px;flex-shrink:0}
+.link-item .arrow{margin-left:auto;color:var(--text-muted);font-size:13px}
+
+/* career */
+.career-item{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:8px 0;
+  border-bottom:0.5px solid var(--border);
+  font-size:13px;
+}
+.career-item:last-child{border-bottom:none}
+.career-role{color:var(--text)}
+.career-org{font-size:12px;color:var(--text-sub);margin-top:2px}
+.career-year{color:var(--text-muted);font-size:12px;white-space:nowrap;margin-left:1rem}
+
+/* footer */
+.footer{text-align:center;font-size:11px;color:var(--text-muted);padding:1rem 0}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- プロフィール -->
+  <div class="card">
+    <div class="avatar">YU</div>
+    <div class="name">浦邉 勇</div>
+    <div class="name-en">urabe yu</div>
+    <div class="bio">AIエンジニア / 人事</div>
+  </div>
+
+  <!-- SNS: 聖地巡礼 -->
+  <div class="card">
+    <div class="section-label">聖地巡礼</div>
+    <div class="link-list">
+      <a class="link-item" href="https://www.instagram.com/otaku.___.club" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        Instagram
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="link-item" href="https://www.tiktok.com/@otakuclub__" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 5.82A4.28 4.28 0 0 1 15 2h-3v14.5a2.5 2.5 0 1 1-2-2.45V9a7 7 0 1 0 5 6.71V9.33A7.72 7.72 0 0 0 19 11V8a4.28 4.28 0 0 1-2.4-2.18Z"/></svg>
+        TikTok
+        <span class="arrow">&rsaquo;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- SNS: 個人 -->
+  <div class="card">
+    <div class="section-label">Personal</div>
+    <div class="link-list">
+      <a class="link-item" href="https://www.tiktok.com/@popepopenu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 5.82A4.28 4.28 0 0 1 15 2h-3v14.5a2.5 2.5 0 1 1-2-2.45V9a7 7 0 1 0 5 6.71V9.33A7.72 7.72 0 0 0 19 11V8a4.28 4.28 0 0 1-2.4-2.18Z"/></svg>
+        TikTok
+        <span class="arrow">&rsaquo;</span>
+      </a>
+      <a class="link-item" href="https://www.instagram.com/popen_u" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        Instagram
+        <span class="arrow">&rsaquo;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 料理メディア -->
+  <div class="card">
+    <div class="section-label">料理メディア</div>
+    <div class="link-list">
+      <a class="link-item" href="https://www.instagram.com/gohan.jp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        gohan.jp
+        <span class="arrow">&rsaquo;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ゲーム -->
+  <div class="card">
+    <div class="section-label">Game</div>
+    <div class="link-list">
+      <a class="link-item" href="https://ludom.pages.dev" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/></svg>
+        Ludom — ブラウザゲーム集
+        <span class="arrow">&rsaquo;</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 経歴 -->
+  <div class="card">
+    <div class="section-label">Career</div>
+    <div class="career-item">
+      <div>
+        <div class="career-role">AIエンジニア</div>
+        <div class="career-org">コインチェック株式会社</div>
+      </div>
+      <div class="career-year">現職</div>
+    </div>
+    <div class="career-item">
+      <div>
+        <div class="career-role">共同創業者</div>
+        <div class="career-org">株式会社タレビー — 採用×データ RPO</div>
+      </div>
+      <div class="career-year">現職</div>
+    </div>
+  </div>
+
+  <div class="footer">&copy; 2026 urabe yu</div>
+
+</div>
+</body>
+</html>
